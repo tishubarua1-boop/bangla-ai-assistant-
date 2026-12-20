@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>বাংলা AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">ব</div>
+      <div><h1>বাংলা AI Assistant</h1><p>বাংলায় শিখুন, জানুন, প্রশ্ন করুন</p></div>
+      <span class="status"><i></i> অনলাইন ডেমো</span>
+    </header>
+    <section class="welcome">
+      <div class="spark">✦</div>
+      <h2>কী জানতে চান?</h2>
+      <p>বাংলা ভাষা, সাহিত্য, ব্যাকরণ, সাধারণ জ্ঞান কিংবা পড়াশোনা নিয়ে প্রশ্ন লিখুন।</p>
+      <div class="suggestions">
+        <button data-prompt="কারক ও বিভক্তির পার্থক্য কী?">কারক ও বিভক্তি</button>
+        <button data-prompt="রবীন্দ্রনাথ ঠাকুর সম্পর্কে সংক্ষেপে বলো।">রবীন্দ্রনাথ</button>
+        <button data-prompt="একটি অনুচ্ছেদ কীভাবে লিখব?">অনুচ্ছেদ লেখা</button>
+      </div>
+    </section>
+    <section id="chat" class="chat" aria-live="polite">
+      <div class="message assistant"><div class="avatar">ব</div><div class="bubble">নমস্কার! আমি বাংলা AI Assistant-এর প্রোটোটাইপ। আপনার প্রশ্ন লিখুন।</div></div>
+    </section>
+    <form id="chat-form" class="composer">
+      <textarea id="question" rows="1" placeholder="আপনার প্রশ্ন লিখুন..." aria-label="আপনার প্রশ্ন"></textarea>
+      <button type="submit" aria-label="পাঠান">➤</button>
+    </form>
+    <footer>এটি একটি বিনামূল্যের ফ্রন্টএন্ড ডেমো। প্রকৃত AI উত্তর পেতে নিরাপদ সার্ভার ও AI API যুক্ত করতে হবে।</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
