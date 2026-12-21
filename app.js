@@ -50,4 +50,82 @@ input.addEventListener("keydown", event => {
     event.preventDefault();
     form.requestSubmit();
   }
+});const chat = document.querySelector("#chat");
+const form = document.querySelector("#chat-form");
+const input = document.querySelector("#question");
+
+const API_URL =
+  "https://bangla-ai-backend.tishubarua1.workers.dev";
+
+function addMessage(text, who) {
+  const row = document.createElement("div");
+  row.className = `message ${who}`;
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = who === "user" ? "আপনি" : "ব";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  row.append(avatar, bubble);
+  chat.append(row);
+  chat.scrollTop = chat.scrollHeight;
+  return bubble;
+}
+
+async function send(text) {
+  const question = text.trim();
+  if (!question) return;
+
+  addMessage(question, "user");
+  input.value = "";
+
+  const reply = addMessage("উত্তর তৈরি হচ্ছে...", "assistant");
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: question })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Backend সমস্যা");
+    }
+
+    reply.textContent = data.reply || "উত্তর পাওয়া যায়নি।";
+
+  } catch (error) {
+    reply.textContent =
+      "AI সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+  } finally {
+    button.disabled = false;
+    input.focus();
+  }
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  send(input.value);
+});
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    send(button.dataset.prompt);
+  });
+});
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
 });
